@@ -40,7 +40,7 @@ def drop_tables():
 
 def create_tables():
     try:
-        from app.models import User, Organization
+        from app.models import User, Organization, Kingdom, Division, Class, Order, Family, Genus
         # Only create missing tables; do NOT drop existing ones to preserve data
         Base.metadata.create_all(bind=engine)
         return True

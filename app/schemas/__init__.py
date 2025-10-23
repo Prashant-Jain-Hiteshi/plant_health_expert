@@ -1,0 +1,1 @@
+# Schemas module - no forward reference rebuilding needed

@@ -12,3 +12,13 @@ class UnauthorizedException(Exception):
 
 class ForbiddenException(Exception):
     pass
+
+# Taxonomy exceptions
+class TaxonomyNotFoundException(Exception):
+    pass
+
+class TaxonomyValidationException(Exception):
+    pass
+
+class TaxonomyHasChildrenException(Exception):
+    pass

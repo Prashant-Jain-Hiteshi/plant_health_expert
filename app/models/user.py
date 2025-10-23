@@ -1,5 +1,6 @@
 from sqlalchemy import Column, String, Boolean, Enum as SQLEnum
 from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.orm import relationship
 import uuid
 import enum
 from app.models.base import BaseModel
@@ -19,6 +20,9 @@ class User(BaseModel):
     role = Column(SQLEnum(UserRole), nullable=False, default=UserRole.ADMIN)
     tenant_id = Column(UUID(as_uuid=True), nullable=True, index=True)
     is_active = Column(Boolean, name="isActive", default=True, nullable=False)
+    
+    # Alert relationships
+    acknowledgedAlerts = relationship("GeneratedAlert", back_populates="acknowledgedByUser")
     
     @property
     def firstName(self):

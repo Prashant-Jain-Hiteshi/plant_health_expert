@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import test_db_connection, create_tables
-from app.api.v1 import auth, organization
+from app.api.v1 import auth, organization, taxonomy, plants, geographic, locations, environmental, diseases, health, treatments, events, research, alerts
 
 app = FastAPI(
     title="Plant Health Management System",
@@ -20,6 +20,17 @@ app.add_middleware(
 # Register routers
 app.include_router(auth.router)
 app.include_router(organization.router, prefix="")
+app.include_router(taxonomy.router, prefix="")
+app.include_router(plants.router, prefix="")
+app.include_router(geographic.router, prefix="")
+app.include_router(locations.router, prefix="")
+app.include_router(environmental.router, prefix="")
+app.include_router(diseases.router, prefix="")
+app.include_router(health.router, prefix="")
+app.include_router(treatments.router, prefix="")
+app.include_router(events.router, prefix="")
+app.include_router(research.router, prefix="")
+app.include_router(alerts.router, prefix="")
 
 @app.on_event("startup")
 async def startup_event():
