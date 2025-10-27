@@ -37,6 +37,9 @@ from app.models.study_participant import StudyParticipant
 from app.models.research_finding import ResearchFinding
 from app.models.alert_threshold import AlertThreshold
 from app.models.generated_alert import GeneratedAlert
+from app.models.image_group import ImageGroup
+from app.models.image_batch import ImageBatch
+from app.models.image import Image
 
 __all__ = [
     "BaseModel", "TenantBaseModel", "User", "UserRole", "Organization",
@@ -49,5 +52,6 @@ __all__ = [
     "TreatmentType", "Treatment", "PlantTreatment",
     "WeatherEvent", "PollutionIncident", "PollutionSource", "Pollutant",
     "ResearchStudy", "StudyParticipant", "ResearchFinding",
-    "AlertThreshold", "GeneratedAlert"
+    "AlertThreshold", "GeneratedAlert",
+    "ImageGroup", "ImageBatch", "Image"
 ]

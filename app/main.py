@@ -1,7 +1,9 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+import os
 from app.database import test_db_connection, create_tables
-from app.api.v1 import auth, organization, taxonomy, plants, geographic, locations, environmental, diseases, health, treatments, events, research, alerts
+from app.api.v1 import auth, organization, taxonomy, plants, geographic, locations, environmental, diseases, health, treatments, events, research, alerts, images
 
 app = FastAPI(
     title="Plant Health Management System",
@@ -31,6 +33,14 @@ app.include_router(treatments.router, prefix="")
 app.include_router(events.router, prefix="")
 app.include_router(research.router, prefix="")
 app.include_router(alerts.router, prefix="")
+app.include_router(images.router, prefix="")
+
+# Configure static file serving for uploads
+upload_dir = os.getenv('UPLOAD_DIR', './uploads')
+if not os.path.exists(upload_dir):
+    os.makedirs(upload_dir, exist_ok=True)
+
+app.mount("/uploads", StaticFiles(directory=upload_dir), name="uploads")
 
 @app.on_event("startup")
 async def startup_event():
@@ -38,6 +48,14 @@ async def startup_event():
         print("🔄 Initializing database tables...")
         create_tables()
         print("✅ Database tables created successfully!")
+        
+        # Ensure upload directory exists
+        if not os.path.exists(upload_dir):
+            os.makedirs(upload_dir, exist_ok=True)
+            print(f"📁 Created upload directory: {upload_dir}")
+        else:
+            print(f"📁 Upload directory ready: {upload_dir}")
+            
     except Exception as e:
         print(f"⚠️  Database initialization warning: {str(e)}")
 

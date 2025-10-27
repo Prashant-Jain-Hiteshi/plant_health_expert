@@ -221,6 +221,35 @@ class EnvironmentalService:
             logger.error(f"❌ Error creating plant environmental requirement: {str(e)}")
             raise
 
+    def find_all_requirements(self, tenant_id: UUID, skip: int = 0, take: int = 50, species_id: Optional[int] = None, factor_id: Optional[int] = None):
+        try:
+            logger.debug(f"🔍 Fetching plant environmental requirements - skip: {skip}, take: {take}, speciesId: {species_id}, factorId: {factor_id}")
+            
+            data, total = self.repository.get_all_requirements(tenant_id, skip, take, species_id, factor_id)
+            
+            # Build response data with relationships
+            requirement_responses = []
+            for requirement in data:
+                requirement_responses.append(self._build_requirement_response(requirement))
+            
+            # Calculate pagination info (matches NestJS format exactly)
+            page = (skip // take) + 1 if take > 0 else 1
+            total_pages = (total + take - 1) // take if take > 0 else 1
+            
+            logger.info(f"✅ Found {len(requirement_responses)} plant environmental requirements (total: {total})")
+            
+            return {
+                "data": requirement_responses,
+                "total": total,
+                "page": page,
+                "pageSize": take,
+                "totalPages": total_pages
+            }
+            
+        except Exception as e:
+            logger.error(f"❌ Error fetching plant environmental requirements: {str(e)}")
+            raise
+
     def find_requirements_by_species(self, species_id: int, tenant_id: UUID) -> List[PlantEnvironmentalRequirementResponse]:
         try:
             requirements = self.repository.get_requirements_by_species(species_id, tenant_id)

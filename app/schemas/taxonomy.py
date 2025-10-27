@@ -54,6 +54,7 @@ class DivisionResponse(TaxonomyBase):
     kingdomId: int
     createdAt: datetime
     updatedAt: datetime
+    kingdom: Optional['KingdomResponse'] = None
     _count: Optional[DivisionCount] = None
 
     class Config:
@@ -74,6 +75,7 @@ class ClassResponse(TaxonomyBase):
     divisionId: int
     createdAt: datetime
     updatedAt: datetime
+    division: Optional['DivisionResponse'] = None
     _count: Optional[ClassCount] = None
 
     class Config:
@@ -94,6 +96,7 @@ class OrderResponse(TaxonomyBase):
     classId: int
     createdAt: datetime
     updatedAt: datetime
+    class_: Optional['ClassResponse'] = Field(None, alias='class')
     _count: Optional[OrderCount] = None
 
     class Config:
@@ -114,6 +117,7 @@ class FamilyResponse(TaxonomyBase):
     orderId: int
     createdAt: datetime
     updatedAt: datetime
+    order: Optional['OrderResponse'] = None
     _count: Optional[FamilyCount] = None
 
     class Config:
@@ -134,6 +138,7 @@ class GenusResponse(TaxonomyBase):
     familyId: int
     createdAt: datetime
     updatedAt: datetime
+    family: Optional['FamilyResponse'] = None
     _count: Optional[GenusCount] = None
 
     class Config:

@@ -193,6 +193,23 @@ def create_requirement(
         logger.error(f"❌ Error creating plant environmental requirement: {str(e)}")
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"Failed to create plant environmental requirement: {str(e)}")
 
+@router.get("/requirements")
+def find_all_requirements(
+    skip: Optional[int] = Query(0, ge=0, description="Number of records to skip"),
+    take: Optional[int] = Query(50, ge=1, le=10000, description="Number of records to take"),
+    speciesId: Optional[int] = Query(None, description="Filter by plant species ID"),
+    factorId: Optional[int] = Query(None, description="Filter by environmental factor ID"),
+    current_user: User = Depends(get_current_admin),
+    db: Session = Depends(get_db)
+):
+    """Get all plant environmental requirements with pagination and filtering"""
+    try:
+        service = EnvironmentalService(db)
+        return service.find_all_requirements(current_user.tenant_id, skip, take, speciesId, factorId)
+    except Exception as e:
+        logger.error(f"❌ Error fetching plant environmental requirements: {str(e)}")
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Failed to fetch plant environmental requirements")
+
 @router.get("/requirements/species/{speciesId}")
 def find_requirements_by_species(
     speciesId: int,

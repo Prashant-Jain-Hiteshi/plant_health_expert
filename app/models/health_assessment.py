@@ -33,8 +33,8 @@ class HealthAssessment(Base):
     observedSymptoms = relationship("ObservedSymptom", back_populates="healthAssessment", cascade="all, delete-orphan")
     plantDiagnoses = relationship("PlantDiagnosis", back_populates="healthAssessment", cascade="all, delete-orphan")
     
-    # Placeholder relationships for future implementation
-    # images = relationship("Image", back_populates="healthAssessment", cascade="all, delete-orphan")
+    # Image relationships
+    images = relationship("Image", back_populates="health_assessment")
     
     # Indexes for performance
     __table_args__ = (

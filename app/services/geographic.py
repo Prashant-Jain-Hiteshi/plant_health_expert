@@ -298,7 +298,7 @@ class GeographicService:
     # ==================== HELPER METHODS ====================
 
     def _build_continent_response(self, continent, include_children: bool = False) -> ContinentResponse:
-        counts = self.repository.get_geographic_counts(continent, UUID(continent.tenant_id))
+        counts = self.repository.get_geographic_counts(continent, continent.tenant_id)
         
         response_data = {
             "id": continent.id,
@@ -314,7 +314,7 @@ class GeographicService:
         return ContinentResponse(**response_data)
 
     def _build_country_response(self, country, include_children: bool = False, include_parent: bool = True) -> CountryResponse:
-        counts = self.repository.get_geographic_counts(country, UUID(country.tenant_id))
+        counts = self.repository.get_geographic_counts(country, country.tenant_id)
         
         response_data = {
             "id": country.id,
@@ -343,7 +343,7 @@ class GeographicService:
         return CountryResponse(**response_data)
 
     def _build_state_response(self, state, include_children: bool = False, include_parent: bool = True) -> StateProvinceResponse:
-        counts = self.repository.get_geographic_counts(state, UUID(state.tenant_id))
+        counts = self.repository.get_geographic_counts(state, state.tenant_id)
         
         response_data = {
             "id": state.id,
@@ -566,7 +566,7 @@ class GeographicService:
     # ==================== ADDITIONAL HELPER METHODS ====================
 
     def _build_district_response(self, district, include_children: bool = False, include_parent: bool = True) -> DistrictResponse:
-        counts = self.repository.get_geographic_counts(district, UUID(district.tenant_id))
+        counts = self.repository.get_geographic_counts(district, district.tenant_id)
         
         response_data = {
             "id": district.id,
@@ -590,7 +590,7 @@ class GeographicService:
         return DistrictResponse(**response_data)
 
     def _build_city_response(self, city, include_children: bool = False, include_parent: bool = True) -> CityResponse:
-        counts = self.repository.get_geographic_counts(city, UUID(city.tenant_id))
+        counts = self.repository.get_geographic_counts(city, city.tenant_id)
         
         response_data = {
             "id": city.id,

@@ -44,8 +44,8 @@ class IndividualPlant(Base):
     # Research relationships
     studyParticipants = relationship("StudyParticipant", back_populates="individualPlant", cascade="all, delete-orphan")
     
-    # Placeholder relationships for future implementation
-    # images = relationship("Image", back_populates="individual_plant")
+    # Image relationships
+    images = relationship("Image", back_populates="individual_plant")
 
     # Indexes for performance
     __table_args__ = (

@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
     HOST: str = "0.0.0.0"
     PORT: int = 8000
+    UPLOAD_DIR: str = "./uploads"
 
     class Config:
         env_file = ".env"

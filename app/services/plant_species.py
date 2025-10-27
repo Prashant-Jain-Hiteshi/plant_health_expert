@@ -198,9 +198,100 @@ class PlantSpeciesService:
             "_count": PlantSpeciesCount(**counts)
         }
         
-        # Add genus relationship if loaded
+        # Add genus relationship with full taxonomy hierarchy if loaded
         if hasattr(plant_species, 'genus') and plant_species.genus:
-            from app.schemas.taxonomy import GenusResponse
-            response_data["genus"] = GenusResponse.model_validate(plant_species.genus)
+            response_data["genus"] = self._build_genus_with_hierarchy(plant_species.genus)
         
         return PlantSpeciesResponse(**response_data)
+    
+    def _build_genus_with_hierarchy(self, genus):
+        """Build genus response with full taxonomy hierarchy"""
+        from app.schemas.taxonomy import (
+            GenusResponse, FamilyResponse, OrderResponse, 
+            ClassResponse, DivisionResponse, KingdomResponse
+        )
+        
+        genus_data = {
+            "id": genus.id,
+            "name": genus.name,
+            "commonName": genus.commonName,
+            "description": genus.description,
+            "familyId": genus.familyId,
+            "createdAt": genus.createdAt,
+            "updatedAt": genus.updatedAt
+        }
+        
+        # Build family hierarchy if loaded
+        if hasattr(genus, 'family') and genus.family:
+            family = genus.family
+            family_data = {
+                "id": family.id,
+                "name": family.name,
+                "commonName": family.commonName,
+                "description": family.description,
+                "orderId": family.orderId,
+                "createdAt": family.createdAt,
+                "updatedAt": family.updatedAt
+            }
+            
+            # Build order hierarchy if loaded
+            if hasattr(family, 'order') and family.order:
+                order = family.order
+                order_data = {
+                    "id": order.id,
+                    "name": order.name,
+                    "commonName": order.commonName,
+                    "description": order.description,
+                    "classId": order.classId,
+                    "createdAt": order.createdAt,
+                    "updatedAt": order.updatedAt
+                }
+                
+                # Build class hierarchy if loaded
+                if hasattr(order, 'class_') and order.class_:
+                    class_ = order.class_
+                    class_data = {
+                        "id": class_.id,
+                        "name": class_.name,
+                        "commonName": class_.commonName,
+                        "description": class_.description,
+                        "divisionId": class_.divisionId,
+                        "createdAt": class_.createdAt,
+                        "updatedAt": class_.updatedAt
+                    }
+                    
+                    # Build division hierarchy if loaded
+                    if hasattr(class_, 'division') and class_.division:
+                        division = class_.division
+                        division_data = {
+                            "id": division.id,
+                            "name": division.name,
+                            "commonName": division.commonName,
+                            "description": division.description,
+                            "kingdomId": division.kingdomId,
+                            "createdAt": division.createdAt,
+                            "updatedAt": division.updatedAt
+                        }
+                        
+                        # Build kingdom if loaded
+                        if hasattr(division, 'kingdom') and division.kingdom:
+                            kingdom = division.kingdom
+                            kingdom_data = {
+                                "id": kingdom.id,
+                                "name": kingdom.name,
+                                "commonName": kingdom.commonName,
+                                "description": kingdom.description,
+                                "createdAt": kingdom.createdAt,
+                                "updatedAt": kingdom.updatedAt
+                            }
+                            division_data["kingdom"] = KingdomResponse(**kingdom_data)
+                        
+                        class_data["division"] = DivisionResponse(**division_data)
+                    
+                    order_data["class"] = ClassResponse(**class_data)
+                
+                family_data["order"] = OrderResponse(**order_data)
+            
+            genus_data["family"] = FamilyResponse(**family_data)
+        
+        return GenusResponse(**genus_data)

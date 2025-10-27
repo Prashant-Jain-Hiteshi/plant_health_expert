@@ -226,9 +226,12 @@ class IndividualPlantService:
         
         # Add location relationship if loaded (placeholder)
         if individual_plant.locationId:
+            from datetime import datetime
             response_data["location"] = LocationResponse(
                 id=individual_plant.locationId,
-                name=f"Location {individual_plant.locationId}"  # Placeholder
+                name=f"Location {individual_plant.locationId}",  # Placeholder
+                createdAt=datetime.now(),  # Add required field
+                updatedAt=datetime.now()   # Add required field
             )
         
         return IndividualPlantResponse(**response_data)

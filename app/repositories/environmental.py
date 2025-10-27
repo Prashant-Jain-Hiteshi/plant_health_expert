@@ -134,6 +134,31 @@ class EnvironmentalRepository:
             return True
         return False
 
+    def get_all_requirements(self, tenant_id: UUID, skip: int = 0, take: int = 50, species_id: Optional[int] = None, factor_id: Optional[int] = None) -> tuple[List[PlantEnvironmentalRequirement], int]:
+        """Get paginated plant environmental requirements with filtering"""
+        
+        # Base query with tenant filter
+        query = self.db.query(PlantEnvironmentalRequirement).filter(
+            PlantEnvironmentalRequirement.tenant_id == str(tenant_id)
+        )
+        
+        # Add filtering
+        if species_id:
+            query = query.filter(PlantEnvironmentalRequirement.plantSpeciesId == species_id)
+        if factor_id:
+            query = query.filter(PlantEnvironmentalRequirement.environmentalFactorId == factor_id)
+        
+        # Get total count for pagination
+        total = query.count()
+        
+        # Apply pagination and ordering with relationships
+        data = query.options(
+            joinedload(PlantEnvironmentalRequirement.species),
+            joinedload(PlantEnvironmentalRequirement.environmentalFactor)
+        ).order_by(PlantEnvironmentalRequirement.id.desc()).offset(skip).limit(take).all()
+        
+        return data, total
+
     # ==================== ENVIRONMENTAL MEASUREMENT METHODS ====================
 
     def create_environmental_measurement(self, measurement_data: Dict[str, Any], tenant_id: UUID) -> EnvironmentalMeasurement:

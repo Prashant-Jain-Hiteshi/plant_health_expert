@@ -33,8 +33,8 @@ class Disease(Base):
     # Research relationships
     researchFindings = relationship("ResearchFinding", back_populates="disease", cascade="all, delete-orphan")
     
-    # Placeholder relationships for future implementation
-    # images = relationship("Image", back_populates="disease", cascade="all, delete-orphan")
+    # Image relationships
+    images = relationship("Image", back_populates="disease")
     
     # Indexes for performance
     __table_args__ = (

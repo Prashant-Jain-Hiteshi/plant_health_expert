@@ -3,13 +3,12 @@ from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 import uuid
-from app.models.base import BaseModel
+from app.models.base import TenantBaseModel
 
-class Division(BaseModel):
+class Division(TenantBaseModel):
     __tablename__ = "divisions"
     
     id = Column(Integer, primary_key=True, autoincrement=True, index=True)
-    tenant_id = Column(UUID(as_uuid=True), nullable=False, index=True)
     kingdomId = Column(Integer, ForeignKey("kingdoms.id", ondelete="CASCADE"), nullable=False)
     name = Column(String, nullable=False)
     commonName = Column(String, nullable=True)

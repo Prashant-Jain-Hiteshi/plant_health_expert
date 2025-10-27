@@ -3,13 +3,12 @@ from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 import uuid
-from app.models.base import BaseModel
+from app.models.base import TenantBaseModel
 
-class Kingdom(BaseModel):
+class Kingdom(TenantBaseModel):
     __tablename__ = "kingdoms"
     
     id = Column(Integer, primary_key=True, autoincrement=True, index=True)
-    tenant_id = Column(UUID(as_uuid=True), nullable=False, index=True)
     name = Column(String, nullable=False)
     commonName = Column(String, nullable=True)
     description = Column(Text, nullable=True)

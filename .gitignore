@@ -39,3 +39,6 @@ htmlcov/
 *~
 
 alembic/versions/*.pyc
+
+# Uploads directory
+uploads/
