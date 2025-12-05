@@ -45,9 +45,13 @@ app.mount("/uploads", StaticFiles(directory=upload_dir), name="uploads")
 @app.on_event("startup")
 async def startup_event():
     try:
-        print("🔄 Initializing database tables...")
-        create_tables()
-        print("✅ Database tables created successfully!")
+        auto_create = os.getenv("AUTO_CREATE_TABLES", "false").lower() == "true"
+        if auto_create:
+            print("🔄 Initializing database tables...")
+            create_tables()
+            print("✅ Database tables created successfully!")
+        else:
+            print("⏭️  Skipping auto table creation (AUTO_CREATE_TABLES is not true).")
         
         # Ensure upload directory exists
         if not os.path.exists(upload_dir):
