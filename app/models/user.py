@@ -17,7 +17,15 @@ class User(BaseModel):
     password_hash = Column(String, name="password", nullable=False)
     first_name = Column(String, name="firstName", nullable=True)
     last_name = Column(String, name="lastName", nullable=True)
-    role = Column(SQLEnum(UserRole), nullable=False, default=UserRole.ADMIN)
+    role = Column(
+        SQLEnum(
+            UserRole,
+            name="userrole",
+            values_callable=lambda e: [item.value for item in e],
+        ),
+        nullable=False,
+        default=UserRole.ADMIN,
+    )
     tenant_id = Column(UUID(as_uuid=True), nullable=True, index=True)
     is_active = Column(Boolean, name="isActive", default=True, nullable=False)
     

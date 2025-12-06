@@ -17,6 +17,17 @@ depends_on = None
 
 
 def upgrade():
+    bind = op.get_bind()
+    insp = sa.inspect(bind)
+
+    # Ensure environmental_factors exists for FK
+    if not insp.has_table('environmental_factors'):
+        op.create_table(
+            'environmental_factors',
+            sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),
+            sa.PrimaryKeyConstraint('id')
+        )
+
     # Create alert_thresholds table
     op.create_table('alert_thresholds',
         sa.Column('id', sa.Integer(), autoincrement=True, nullable=False),

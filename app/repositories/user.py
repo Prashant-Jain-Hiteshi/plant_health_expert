@@ -42,10 +42,21 @@ class UserRepository:
     def create(self, email: str, password_hash: str, role: UserRole, tenant_id: Optional[UUID] = None, 
                first_name: Optional[str] = None, last_name: Optional[str] = None) -> User:
         try:
+            # Ensure DB receives the enum's value ('super_admin'|'admin')
+            if isinstance(role, UserRole):
+                role_value = role.value
+            elif isinstance(role, str):
+                # Allow passing enum name like 'SUPER_ADMIN' or correct value 'super_admin'
+                try:
+                    role_value = UserRole[role].value  # enum name -> value
+                except KeyError:
+                    role_value = role.lower()
+            else:
+                role_value = str(role).lower()
             user = User(
                 email=email,
                 password_hash=password_hash,
-                role=role,
+                role=role_value,
                 tenant_id=tenant_id,
                 first_name=first_name,
                 last_name=last_name,
